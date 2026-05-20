@@ -1,8 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Product } from '../models/product.model';
-import { ProductService } from '../services/product.service';
+import { Product } from '../../../models/product.model';
+import { ProductService } from '../../../services/product.service';
 
 /**
  * ProductDetail - pagina di dettaglio prodotto (LAB 9.1).

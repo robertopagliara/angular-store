@@ -1,8 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { Product } from '../models/product.model';
-import { ProductCard } from '../product-card/product-card';
-import { CartService } from '../services/cart.service';
-import { ProductService } from '../services/product.service';
+import { Product } from '../../../models/product.model';
+import { ProductCard } from '../../../product-card/product-card';
+import { CartService } from '../../../services/cart.service';
+import { ProductService } from '../../../services/product.service';
 
 /**
  * ProductsList - container per la lista prodotti (LAB 7.3).

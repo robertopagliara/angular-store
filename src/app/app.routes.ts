@@ -1,17 +1,20 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
-import { ProductDetail } from './product-detail/product-detail';
-import { ProductsList } from './products-list/products-list';
 
 /**
- * Tabella delle route dell'applicazione (LAB 9.1).
+ * Tabella delle route dell'applicazione (LAB 9.2).
  *
- * Pattern di matching:
- *  - ordine TOP-DOWN: la prima route che matcha vince
- *  - `path: ''` matcha la root con `pathMatch: 'full'` (URL = "/")
- *  - `path: 'products/:id'` matcha SEMPRE PRIMA di `path: 'products'`
- *  - `path: '**'` (wildcard) DEVE essere ultima: matcha tutto.
+ * Da LAB 9.2 la feature "products" e LAZY LOADED:
+ *  - il bundle iniziale NON include `ProductsList` e `ProductDetail`
+ *  - quando l'utente naviga su `/products` Angular esegue il dynamic
+ *    import del file `features/products/products.routes.ts` e
+ *    monta le route della feature
+ *  - vantaggio: prima pagina piu leggera, scaricamento on-demand
+ *
+ * Verifica in DevTools (tab Network): aprendo "/" non vedi un chunk
+ * `products-routes-xxx.js`. Cliccando "Catalogo" parte la richiesta
+ * di quel chunk al volo, una sola volta.
  */
 export const routes: Routes = [
   {
@@ -22,13 +25,17 @@ export const routes: Routes = [
   },
   {
     path: 'products',
-    component: ProductsList,
-    title: 'AngularStore - Catalogo',
-  },
-  {
-    path: 'products/:id',
-    component: ProductDetail,
-    title: 'AngularStore - Dettaglio prodotto',
+    /**
+     * `loadChildren` riceve una funzione che ritorna una Promise.
+     * `import('...')` e un dynamic import: il bundler lo riconosce e
+     * crea un chunk separato per il file importato.
+     * Poi prendiamo l'export `PRODUCTS_ROUTES` e lo usiamo come
+     * sotto-tabella di route relative a `/products`.
+     */
+    loadChildren: () =>
+      import('./features/products/products.routes').then(
+        (m) => m.PRODUCTS_ROUTES,
+      ),
   },
   {
     // wildcard catch-all: SEMPRE ultima entry.
