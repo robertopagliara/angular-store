@@ -1,16 +1,18 @@
 /*
- * Stili del componente radice (LAB 1.1).
- * Ogni componente Angular ha CSS isolato per "view encapsulation":
- * le classi qui dichiarate valgono SOLO dentro il template di App.
+ * Stili del componente radice (LAB 1.1 + LAB 2.2).
+ * View encapsulation: queste regole valgono SOLO dentro App.
  */
 .store-header {
   padding: 1.5rem 2rem;
   border-bottom: 2px solid #DD0031;
   background-color: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .store-header h1 {
-  margin: 0 0 0.5rem 0;
+  margin: 0;
   color: #DD0031;
   font-family: 'Helvetica Neue', Arial, sans-serif;
 }
@@ -20,16 +22,75 @@
   color: #333;
 }
 
+.header-btn {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #DD0031;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #DD0031;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.header-btn:hover {
+  background-color: #DD0031;
+  color: #fff;
+}
+
 main {
   padding: 2rem;
   min-height: 60vh;
 }
 
-/* Griglia delle card prodotto (LAB 2.1). */
+/* Griglia delle card prodotto (LAB 2.2). */
 .cards-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Card stile semplice (per LAB 2.2 le card sono inline nel template). */
+.card {
+  width: 220px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.card-title {
+  margin: 0 0 0.5rem 0;
+  color: #DD0031;
+}
+
+.card-price {
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.card-stock {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.card-stock--ok {
+  color: #2e7d32;
+}
+
+.card-stock--ko {
+  color: #c62828;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  width: 100%;
 }
 
 .store-footer {

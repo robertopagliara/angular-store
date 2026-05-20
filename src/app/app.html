@@ -1,7 +1,8 @@
 <!--
-  Template del componente radice App (LAB 1.1).
-  Esempio minimo di INTERPOLAZIONE: ogni `{{ espressione }}` viene
-  valutata da Angular e il risultato sostituito nel DOM.
+  Template del componente radice App.
+
+  LAB 1.1: interpolazione di proprieta della classe.
+  LAB 2.2: CONTROL FLOW - `@for`, `@if`, `@empty` direttamente nel template.
 -->
 <header class="store-header">
   <h1>Benvenuto in {{ storeName }}</h1>
@@ -9,26 +10,55 @@
     Hai <strong>{{ productCount }}</strong> prodotti in catalogo.
     Prezzi mostrati in {{ currency }}.
   </p>
+
+  <!--
+    Bottone bonus: svuota la lista per dimostrare il blocco `@empty`.
+    Event binding `(click)` che invoca un metodo della classe.
+  -->
+  <button type="button" class="header-btn" (click)="clearProducts()">
+    Svuota catalogo
+  </button>
 </header>
 
 <main>
   <!--
-    LAB 2.1 - Nested components.
-    Inseriamo tre istanze del componente figlio `ProductCard` per
-    dimostrare la composizione: stesso template, stesso comportamento.
-    Per ora le tre card mostrano dati identici (hardcoded nel figlio);
-    in M3 (input) ogni card ricevera dati diversi dal padre.
+    Control flow `@for` (LAB 2.2).
+    - `product of products`: itera la collezione
+    - `track product.id`: obbligatorio in Angular moderno. Permette al
+      compilatore di identificare in modo univoco ogni elemento e
+      ottimizzare il re-render quando l'array cambia.
+    - `@empty`: blocco mostrato SOLO se la collezione e vuota.
   -->
   <section class="cards-grid">
-    <app-product-card />
-    <app-product-card />
-    <app-product-card />
+    @for (product of products; track product.id) {
+      <article class="card">
+        <h3 class="card-title">{{ product.name }}</h3>
+        <p class="card-price">{{ product.price }} {{ currency }}</p>
+
+        <!--
+          Control flow `@if` / `@else`.
+          Renderizza un blocco oppure l'altro in base alla condizione.
+          A differenza di `[hidden]`, gli elementi rimossi non
+          esistono nel DOM finche la condizione non torna vera.
+        -->
+        @if (product.inStock) {
+          <p class="card-stock card-stock--ok">Disponibile</p>
+        } @else {
+          <p class="card-stock card-stock--ko">Esaurito</p>
+        }
+      </article>
+    } @empty {
+      <p class="empty-state">
+        Nessun prodotto in catalogo.
+        <br />
+        <small>Ripristina la pagina per ricaricare la demo.</small>
+      </p>
+    }
   </section>
 
   <!--
-    `<router-outlet />` e il segnaposto dove Angular renderizza il
-    componente associato alla route attiva. In LAB 1.1 non ci sono
-    ancora route definite: il router lo collegheremo nei moduli M9.
+    Router outlet ereditato dal setup di ng new: non e usato ancora.
+    Lo collegheremo a route reali in M9.
   -->
   <router-outlet />
 </main>
