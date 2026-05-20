@@ -1,0 +1,35 @@
+<!--
+  Template di SearchBox (LAB 8.1).
+  L'input usa la direttiva [formControl] (con quadre) perche
+  searchControl e un FormControl singolo, non parte di un FormGroup.
+-->
+<div class="search-box">
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Cerca un prodotto (min. 2 caratteri)..."
+    [formControl]="searchControl"
+  />
+
+  <!--
+    Risultati. async pipe gestisce subscribe e cleanup.
+    Finche l'utente non scrive almeno 2 caratteri, l'Observable
+    non emette (filtrato dalla pipeline) e il blocco e in @else.
+  -->
+  @if (results$ | async; as results) {
+    <ul class="search-results">
+      @for (p of results; track p.id) {
+        <li class="result-item">
+          <span class="result-name">{{ p.name }}</span>
+          <span class="result-price">
+            {{ p.price | currency:'EUR':'symbol':'1.2-2' }}
+          </span>
+        </li>
+      } @empty {
+        <li class="result-empty">Nessun risultato per la query corrente.</li>
+      }
+    </ul>
+  } @else {
+    <p class="hint">Inizia a scrivere per cercare nel catalogo.</p>
+  }
+</div>

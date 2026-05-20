@@ -87,4 +87,30 @@ export class ProductService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  /**
+   * Ricerca prodotti per stringa contenuta nel campo `name`.
+   *
+   * Usa il filtro `name_like` di json-server (matching parziale,
+   * case-insensitive) passato come QUERY STRING. Per costruire i
+   * parametri usiamo l'oggetto `params` di HttpClient: Angular si
+   * occupa di escape/encoding e di concatenare alla URL.
+   *
+   * URL risultante: GET /products?name_like=<query>
+   *
+   * @param query - Stringa di ricerca (case-insensitive).
+   * @returns Observable<Product[]> dei prodotti che matchano.
+   */
+  search(query: string): Observable<Product[]> {
+    return this.http
+      .get<Product[]>(this.baseUrl, {
+        params: { name_like: query },
+      })
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          console.error('[ProductService] search fallita:', err.message);
+          return of([] as Product[]);
+        }),
+      );
+  }
 }

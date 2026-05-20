@@ -4,6 +4,7 @@ import { ProductsList } from './products-list/products-list';
 import { Diagnostic } from './diagnostic/diagnostic';
 import { ProductDetail } from './product-detail/product-detail';
 import { SearchForm } from './search-form/search-form';
+import { SearchBox } from './search-box/search-box';
 
 /**
  * Componente radice dell'applicazione AngularStore.
@@ -22,6 +23,7 @@ import { SearchForm } from './search-form/search-form';
     Diagnostic,
     ProductDetail,
     SearchForm,
+    SearchBox,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
