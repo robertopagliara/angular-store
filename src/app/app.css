@@ -93,6 +93,41 @@ main {
   width: 100%;
 }
 
+/* LAB 4.1 - playground per i lifecycle hook. */
+.diagnostic-area {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.diagnostic-area h2 {
+  margin: 0 0 1rem 0;
+  color: #569cd6;
+}
+
+.diagnostic-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.diagnostic-controls button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #569cd6;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #569cd6;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.diagnostic-controls button:hover {
+  background-color: #569cd6;
+  color: #fff;
+}
+
 .store-footer {
   padding: 1rem 2rem;
   border-top: 1px solid #ddd;

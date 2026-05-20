@@ -1,0 +1,20 @@
+.diagnostic-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px dashed #569cd6;
+  border-radius: 8px;
+  background-color: #f5faff;
+}
+
+.diagnostic-title {
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+  color: #569cd6;
+}
+
+.hint {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+}

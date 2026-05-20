@@ -1,7 +1,5 @@
 <!--
-  Template del componente radice App (LAB 3.2).
-  Shell minimale: header brand, container con la lista prodotti,
-  footer informativo. App non gestisce piu lo stato del catalogo.
+  Template del componente radice App (LAB 4.1).
 -->
 <header class="store-header">
   <h1>{{ storeName }}</h1>
@@ -9,11 +7,31 @@
 </header>
 
 <main>
-  <!--
-    Container della feature catalogo: gestisce stato, fetch (M7) e
-    orchestrazione delle ProductCard.
-  -->
   <app-products-list />
+
+  <!--
+    Area dedicata al LAB 4.1 (lifecycle hooks).
+    Toggle e cambio label permettono di osservare gli hook in console.
+  -->
+  <section class="diagnostic-area">
+    <h2>Diagnostic playground</h2>
+    <div class="diagnostic-controls">
+      <button type="button" (click)="toggleShow()">
+        {{ show ? 'Nascondi' : 'Mostra' }} diagnostic
+      </button>
+      <button type="button" (click)="toggleLabel()">
+        Cambia label (attuale: {{ myLabel }})
+      </button>
+    </div>
+
+    <!--
+      `@if (show)` distrugge e ricrea l'istanza al cambio di valore.
+      All'OFF: ngOnDestroy. All'ON: nuovo ciclo constructor/onInit/...
+    -->
+    @if (show) {
+      <app-diagnostic [label]="myLabel" />
+    }
+  </section>
 
   <router-outlet />
 </main>
