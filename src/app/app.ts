@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ProductCard } from './product-card/product-card';
 
 /**
  * Componente radice dell'applicazione AngularStore.
@@ -8,13 +9,13 @@ import { RouterOutlet } from '@angular/router';
  * in `main.ts` e contiene il `<router-outlet />` dove vengono renderizzati
  * i componenti delle route attive.
  *
- * Per LAB 1.1 esponiamo tre proprieta di base che vengono mostrate via
- * interpolazione `{{ }}` nel template: nome dello store, numero di prodotti
- * in catalogo, valuta usata per i prezzi.
+ * Per LAB 1.1 espone proprieta lette via interpolazione (storeName, ...).
+ * Per LAB 2.1 importa e annida `ProductCard` per dimostrare la
+ * NESTED COMPOSITION dei componenti standalone.
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ProductCard],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

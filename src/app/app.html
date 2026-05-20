@@ -13,6 +13,19 @@
 
 <main>
   <!--
+    LAB 2.1 - Nested components.
+    Inseriamo tre istanze del componente figlio `ProductCard` per
+    dimostrare la composizione: stesso template, stesso comportamento.
+    Per ora le tre card mostrano dati identici (hardcoded nel figlio);
+    in M3 (input) ogni card ricevera dati diversi dal padre.
+  -->
+  <section class="cards-grid">
+    <app-product-card />
+    <app-product-card />
+    <app-product-card />
+  </section>
+
+  <!--
     `<router-outlet />` e il segnaposto dove Angular renderizza il
     componente associato alla route attiva. In LAB 1.1 non ci sono
     ancora route definite: il router lo collegheremo nei moduli M9.

@@ -1,0 +1,21 @@
+<!--
+  Template di ProductCard (LAB 2.1).
+  Mostra i dati del prodotto via INTERPOLAZIONE `{{ }}` e gestisce
+  il click sul bottone con EVENT BINDING `(click)`.
+-->
+<article class="card">
+  <h3 class="card-title">{{ name }}</h3>
+  <p class="card-price">{{ price }} EUR</p>
+
+  <p class="card-stock">
+    Disponibilita: <strong>{{ inStock ? 'in stock' : 'esaurito' }}</strong>
+  </p>
+
+  <!--
+    Event binding `(click)`: alla pressione del bottone Angular chiama
+    il metodo `onAdd()` della classe del componente.
+  -->
+  <button type="button" class="card-cta" (click)="onAdd()">
+    Aggiungi al carrello
+  </button>
+</article>

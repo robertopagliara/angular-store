@@ -25,6 +25,13 @@ main {
   min-height: 60vh;
 }
 
+/* Griglia delle card prodotto (LAB 2.1). */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .store-footer {
   padding: 1rem 2rem;
   border-top: 1px solid #ddd;
