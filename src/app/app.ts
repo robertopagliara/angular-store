@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ProductsList } from './products-list/products-list';
 import { Diagnostic } from './diagnostic/diagnostic';
 import { ProductDetail } from './product-detail/product-detail';
+import { SearchForm } from './search-form/search-form';
 
 /**
  * Componente radice dell'applicazione AngularStore.
@@ -15,7 +16,13 @@ import { ProductDetail } from './product-detail/product-detail';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ProductsList, Diagnostic, ProductDetail],
+  imports: [
+    RouterOutlet,
+    ProductsList,
+    Diagnostic,
+    ProductDetail,
+    SearchForm,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -1,0 +1,69 @@
+<!--
+  Template di SearchForm (LAB 6).
+
+  Binding del Reactive Form:
+   - [formGroup]: collega il FormGroup TS al form HTML.
+   - formControlName: collega ogni input al FormControl per nome.
+   - (ngSubmit): event speciale del tag <form> per il submit.
+   - [disabled]="searchForm.invalid": bottone abilitato solo se valido.
+
+  Mostriamo i messaggi di errore SOLO se il controllo e `touched`
+  (l'utente ha lasciato il focus) e `invalid`: niente urla al primo
+  caricamento.
+-->
+<form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+  <div class="form-row">
+    <label for="query">Cerca prodotto</label>
+    <input
+      id="query"
+      type="text"
+      formControlName="query"
+      placeholder="Es. macbook"
+    />
+
+    @if (
+      searchForm.controls.query.touched
+      && searchForm.controls.query.invalid
+    ) {
+      <div class="errors">
+        @if (searchForm.controls.query.errors?.['required']) {
+          <small class="error">La query e obbligatoria.</small>
+        }
+        @if (searchForm.controls.query.errors?.['minlength']) {
+          <small class="error">Servono almeno 2 caratteri.</small>
+        }
+        @if (searchForm.controls.query.errors?.['forbidden']) {
+          <small class="error">"test" non e una query valida.</small>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="form-row">
+    <label for="category">Categoria (opzionale)</label>
+    <input
+      id="category"
+      type="text"
+      formControlName="category"
+      placeholder="Es. laptop"
+    />
+  </div>
+
+  <button
+    type="submit"
+    class="submit-btn"
+    [disabled]="searchForm.invalid"
+  >
+    Cerca
+  </button>
+</form>
+
+<!--
+  Debug visivo dello stato corrente del form.
+  `searchForm.value` e un oggetto serializzabile in JSON.
+-->
+<details class="form-debug">
+  <summary>Debug form value</summary>
+  <pre>{{ searchForm.value | json }}</pre>
+  <p class="form-status">Stato: {{ searchForm.status }}</p>
+</details>

@@ -162,6 +162,20 @@ main {
   margin: 0;
 }
 
+/* LAB 6 - area dedicata al form di ricerca. */
+.search-area {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.search-area h2 {
+  margin: 0 0 1rem 0;
+  color: #DD0031;
+}
+
 .store-footer {
   padding: 1rem 2rem;
   border-top: 1px solid #ddd;
