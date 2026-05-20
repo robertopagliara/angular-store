@@ -34,6 +34,13 @@
   gap: 0.5rem;
 }
 
+.loading-state {
+  padding: 2rem;
+  text-align: center;
+  color: #569cd6;
+  font-style: italic;
+}
+
 .empty-state {
   padding: 2rem;
   text-align: center;
