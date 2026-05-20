@@ -1,8 +1,9 @@
 <!--
   Template del componente radice App.
 
-  LAB 1.1: interpolazione di proprieta della classe.
-  LAB 2.2: CONTROL FLOW - `@for`, `@if`, `@empty` direttamente nel template.
+  LAB 3.1: ProductCard riceve dati via `[product]="p"` (property binding,
+  parentesi quadre) ed emette eventi via `(addToCart)` (event binding,
+  parentesi tonde). $event contiene il payload dell'output.
 -->
 <header class="store-header">
   <h1>Benvenuto in {{ storeName }}</h1>
@@ -11,10 +12,6 @@
     Prezzi mostrati in {{ currency }}.
   </p>
 
-  <!--
-    Bottone bonus: svuota la lista per dimostrare il blocco `@empty`.
-    Event binding `(click)` che invoca un metodo della classe.
-  -->
   <button type="button" class="header-btn" (click)="clearProducts()">
     Svuota catalogo
   </button>
@@ -22,44 +19,26 @@
 
 <main>
   <!--
-    Control flow `@for` (LAB 2.2).
-    - `product of products`: itera la collezione
-    - `track product.id`: obbligatorio in Angular moderno. Permette al
-      compilatore di identificare in modo univoco ogni elemento e
-      ottimizzare il re-render quando l'array cambia.
-    - `@empty`: blocco mostrato SOLO se la collezione e vuota.
+    LAB 3.1 - Lista prodotti delegando il rendering al figlio.
+    Ogni iterazione del `@for` istanzia un `<app-product-card>` con il
+    proprio `[product]="product"`. L'output `(addToCart)` viene
+    catturato dal padre: `$event` e il payload (Product).
   -->
   <section class="cards-grid">
     @for (product of products; track product.id) {
-      <article class="card">
-        <h3 class="card-title">{{ product.name }}</h3>
-        <p class="card-price">{{ product.price }} {{ currency }}</p>
-
-        <!--
-          Control flow `@if` / `@else`.
-          Renderizza un blocco oppure l'altro in base alla condizione.
-          A differenza di `[hidden]`, gli elementi rimossi non
-          esistono nel DOM finche la condizione non torna vera.
-        -->
-        @if (product.inStock) {
-          <p class="card-stock card-stock--ok">Disponibile</p>
-        } @else {
-          <p class="card-stock card-stock--ko">Esaurito</p>
-        }
-      </article>
+      <app-product-card
+        [product]="product"
+        (addToCart)="onAddToCart($event)"
+      />
     } @empty {
       <p class="empty-state">
         Nessun prodotto in catalogo.
         <br />
-        <small>Ripristina la pagina per ricaricare la demo.</small>
+        <small>Ricarica la pagina per riavviare la demo.</small>
       </p>
     }
   </section>
 
-  <!--
-    Router outlet ereditato dal setup di ng new: non e usato ancora.
-    Lo collegheremo a route reali in M9.
-  -->
   <router-outlet />
 </main>
 

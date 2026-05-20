@@ -1,16 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Product } from '../models/product.model';
 
 /**
- * ProductCard - card di un prodotto in catalogo (LAB 2.1).
+ * ProductCard - card di un prodotto (versione LAB 3.1).
  *
- * Versione iniziale "minimale": nome, prezzo e disponibilita sono
- * proprieta hardcoded nella classe. Nei moduli successivi (M3 input/output)
- * questi dati arriveranno dal componente padre.
+ * Componente PRESENTATIONAL ("dumb"): non sa da dove vengono i dati
+ * ne cosa fa il padre con gli eventi che emette. La sua unica
+ * responsabilita e visualizzare un `Product` e segnalare le interazioni
+ * dell'utente al componente padre.
  *
- * Espone un bottone "Aggiungi al carrello" il cui click viene gestito
- * dal metodo `onAdd()` tramite EVENT BINDING `(click)`.
+ * Pattern signal-based Angular moderno:
+ *  - `input.required<Product>()` per ricevere il prodotto dal padre.
+ *    Il `.required` rende l'input obbligatorio: TypeScript blocca il
+ *    padre se omette il binding `[product]`.
+ *  - `output<Product>()` per emettere eventi al padre. Quando l'utente
+ *    clicca "Aggiungi al carrello" emettiamo l'intero Product.
  *
- * Selector: `<app-product-card></app-product-card>`.
+ * I valori si LEGGONO chiamandoli come funzione: `product()` ritorna
+ * il `Product`, `product().name` la sua proprieta name.
  */
 @Component({
   selector: 'app-product-card',
@@ -20,29 +27,24 @@ import { Component } from '@angular/core';
 })
 export class ProductCard {
   /**
-   * Nome del prodotto mostrato nel titolo della card.
+   * Input obbligatorio: il prodotto da renderizzare.
+   * Nel padre si passa con property binding `[product]="myProduct"`.
    */
-  protected readonly name = 'MacBook Pro';
+  readonly product = input.required<Product>();
 
   /**
-   * Prezzo del prodotto in unita della valuta corrente (qui EUR).
-   * In M5 vedremo come formattarlo con la `currency` pipe.
+   * Output emesso al click sul bottone "Aggiungi al carrello".
+   * Il payload e il prodotto corrente: il padre puo aggiungerlo
+   * direttamente al suo stato (carrello, log, analytics).
    */
-  protected readonly price = 2499;
+  readonly addToCart = output<Product>();
 
   /**
-   * Flag di disponibilita: true se il prodotto e in magazzino.
-   * Mostrato come "Disponibile" / "Esaurito" in M2.2 con `@if`.
-   */
-  protected readonly inStock = true;
-
-  /**
-   * Handler del click sul bottone "Aggiungi al carrello".
-   *
-   * In questa versione si limita a loggare in console: nei moduli
-   * successivi diventera un OUTPUT emesso al componente padre (M3).
+   * Handler del click del bottone.
+   * Notare `this.product()` con le parentesi: stiamo LEGGENDO il valore
+   * corrente dell'input signal-based.
    */
   protected onAdd(): void {
-    console.log('Aggiunto:', this.name);
+    this.addToCart.emit(this.product());
   }
 }

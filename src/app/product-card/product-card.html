@@ -1,19 +1,26 @@
 <!--
-  Template di ProductCard (LAB 2.1).
-  Mostra i dati del prodotto via INTERPOLAZIONE `{{ }}` e gestisce
-  il click sul bottone con EVENT BINDING `(click)`.
+  Template di ProductCard (LAB 3.1).
+
+  Notare l'accesso al signal input con le PARENTESI: `product()` ritorna
+  il Product corrente, da cui leggiamo le proprieta con il punto.
+  Senza parentesi, accederesti alla funzione signal stessa, non al valore.
 -->
 <article class="card">
-  <h3 class="card-title">{{ name }}</h3>
-  <p class="card-price">{{ price }} EUR</p>
-
-  <p class="card-stock">
-    Disponibilita: <strong>{{ inStock ? 'in stock' : 'esaurito' }}</strong>
-  </p>
+  <h3 class="card-title">{{ product().name }}</h3>
+  <p class="card-price">{{ product().price }} EUR</p>
 
   <!--
-    Event binding `(click)`: alla pressione del bottone Angular chiama
-    il metodo `onAdd()` della classe del componente.
+    Etichetta di disponibilita: `@if` legge `product().inStock`.
+  -->
+  @if (product().inStock) {
+    <p class="card-stock card-stock--ok">Disponibile</p>
+  } @else {
+    <p class="card-stock card-stock--ko">Esaurito</p>
+  }
+
+  <!--
+    Event binding: alla pressione del bottone chiamiamo `onAdd()` che
+    a sua volta emette l'OUTPUT `addToCart` con il prodotto corrente.
   -->
   <button type="button" class="card-cta" (click)="onAdd()">
     Aggiungi al carrello
