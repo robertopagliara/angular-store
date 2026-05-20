@@ -10,18 +10,16 @@ import { Product } from '../models/product.model';
 import { DiscountPipe } from '../pipes/discount-pipe';
 
 /**
- * ProductCard - card di un prodotto (LAB 5.1).
+ * ProductCard - card di un prodotto (LAB 7.3).
  *
- * Componente presentational signal-based con uso esteso delle
- * PIPE BUILT-IN di Angular per formattare i dati nel template:
- *  - `uppercase` per il nome
- *  - `currency:'EUR':'symbol':'1.2-2'` per il prezzo
- *  - `date:'dd/MM/yyyy HH:mm'` per la data di ultimo aggiornamento
- *  - `slice:0:80` per troncare la descrizione lunga
- *  - `json` per il debug visivo del prodotto (rimuovi in produzione)
+ * Aggiunge l'output `deleted` per segnalare al padre la richiesta di
+ * eliminazione del prodotto corrente. La logica di delete reale resta
+ * al container (ProductsList): la card non sa nulla di HTTP.
  *
- * Le pipe in Angular standalone si importano nell'array `imports` del
- * decoratore, una per ciascuna pipe usata nel template.
+ * Strategia di display sempre la stessa:
+ *  - signal-based input.required<Product>()
+ *  - lettura del valore con `product()`
+ *  - pipe in cascata per la formattazione
  */
 @Component({
   selector: 'app-product-card',
@@ -41,13 +39,22 @@ export class ProductCard {
   readonly addToCart = output<Product>();
 
   /**
-   * Timestamp di ultimo refresh della card.
-   * Valorizzato alla creazione del componente: usato per dimostrare
-   * la `date` pipe con formato custom.
+   * Output emesso quando l'utente clicca "Elimina" sulla card.
+   * Payload: l'`id` numerico del prodotto da eliminare (basta quello
+   * al container per chiamare `productService.delete(id)`).
    */
+  readonly deleted = output<number>();
+
   protected readonly lastUpdated = new Date();
 
   protected onAdd(): void {
     this.addToCart.emit(this.product());
+  }
+
+  /**
+   * Emette l'output `deleted` con l'id del prodotto corrente.
+   */
+  protected onDelete(): void {
+    this.deleted.emit(this.product().id);
   }
 }

@@ -1,36 +1,38 @@
 <!--
-  Template di ProductsList (LAB 7.2).
+  Template di ProductsList (LAB 7.3).
 
-  Consumo dell'Observable con `| async` (async pipe):
-   - si sottoscrive automaticamente al primo render
-   - emette i valori al template
-   - chiude la subscription al destroy del componente (no leak)
-   - l'alias `as products` rende disponibile il valore corrente
-     nel blocco @if come variabile locale tipizzata Product[].
+  Signal-based: leggiamo `products()` direttamente, niente async pipe.
+  Il container ricarica la lista esplicitamente dopo create/delete.
 -->
-@if (products$ | async; as products) {
-  <div class="toolbar">
-    <p class="count">
-      Prodotti in catalogo: <strong>{{ products.length }}</strong>
-    </p>
-  </div>
+<div class="toolbar">
+  <p class="count">
+    Prodotti in catalogo: <strong>{{ products().length }}</strong>
+  </p>
+  <button
+    type="button"
+    class="toolbar-btn toolbar-btn--primary"
+    (click)="addRandomProduct()"
+  >
+    + Aggiungi prodotto demo
+  </button>
+</div>
 
-  <section class="cards-grid">
-    @for (product of products; track product.id) {
-      <app-product-card
-        [product]="product"
-        (addToCart)="addToCart($event)"
-      />
-    } @empty {
-      <p class="empty-state">
-        Nessun prodotto disponibile dal backend.
-      </p>
-    }
-  </section>
-} @else {
-  <!--
-    Stato di "loading": l'Observable non ha ancora emesso il primo
-    valore. Da M8 vedremo come arricchirlo con catchError e fallback.
-  -->
+@if (loading()) {
   <p class="loading-state">Caricamento prodotti...</p>
 }
+
+<section class="cards-grid">
+  @for (product of products(); track product.id) {
+    <app-product-card
+      [product]="product"
+      (addToCart)="addToCart($event)"
+      (deleted)="onDeleted($event)"
+    />
+  } @empty {
+    <p class="empty-state">
+      Nessun prodotto disponibile dal backend.
+      <br />
+      <small>Verifica che json-server sia in esecuzione (npm run api).</small>
+    </p>
+  }
+</section>

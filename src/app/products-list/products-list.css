@@ -28,6 +28,16 @@
   color: #fff;
 }
 
+.toolbar-btn--primary {
+  background-color: #DD0031;
+  color: #fff;
+}
+
+.toolbar-btn--primary:hover {
+  background-color: #b8002a;
+  color: #fff;
+}
+
 .cards-grid {
   display: flex;
   flex-wrap: wrap;

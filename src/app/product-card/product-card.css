@@ -54,6 +54,30 @@
   background-color: #b8002a;
 }
 
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.card-cta {
+  flex: 1;
+}
+
+.card-delete {
+  padding: 0.5rem;
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #c62828;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card-delete:hover {
+  background-color: #c62828;
+  color: #fff;
+}
+
 .card-desc {
   margin: 0 0 0.5rem 0;
   font-size: 0.85rem;

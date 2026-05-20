@@ -43,9 +43,18 @@
     Aggiornata il {{ lastUpdated | date:'dd/MM/yyyy HH:mm' }}
   </p>
 
-  <button type="button" class="card-cta" (click)="onAdd()">
-    Aggiungi al carrello
-  </button>
+  <div class="card-actions">
+    <button type="button" class="card-cta" (click)="onAdd()">
+      Aggiungi al carrello
+    </button>
+    <!--
+      LAB 7.3 - bottone "Elimina" che emette output `deleted`.
+      Il container fara la chiamata DELETE al service.
+    -->
+    <button type="button" class="card-delete" (click)="onDelete()">
+      Elimina
+    </button>
+  </div>
 
   <!--
     Blocco di debug: la json pipe serializza l'oggetto signal-letto

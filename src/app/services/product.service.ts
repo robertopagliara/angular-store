@@ -1,61 +1,90 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, catchError, of } from 'rxjs';
 import { Product } from '../models/product.model';
 
 /**
- * ProductService - service di accesso al catalogo prodotti (LAB 7.2).
+ * ProductService - CRUD completo del catalogo prodotti (LAB 7.3).
  *
- * Da LAB 7.2 i dati arrivano da json-server invece che da un array
- * hardcoded. Il service espone Observable (non array sincroni) perche
- * HTTP e asincrono: il chiamante si sottoscrive (o usa `async` pipe).
+ * Tutti i metodi sono basati su HttpClient e ritornano Observable.
+ * Convenzioni REST utilizzate dal backend json-server:
+ *  - GET    /products          -> lista
+ *  - GET    /products/:id      -> dettaglio
+ *  - POST   /products          -> crea (id assegnato automaticamente)
+ *  - PUT    /products/:id      -> sostituisce (richiede l'intero oggetto)
+ *  - DELETE /products/:id      -> rimuove
  *
- * Per i componenti che usano il service, il refactoring e MINIMO:
- *  - cambiano i tipi di ritorno da `T` a `Observable<T>`
- *  - il consumo passa da assegnazione diretta a `subscribe`/`async pipe`
- *
- * Importante: questo file scompare in compilazione lato server.
- * `provideHttpClient(withFetch())` deve essere registrato a livello di
- * app.config.ts per rendere `HttpClient` iniettabile.
+ * Gestione errori:
+ *  - `getAll()` aggiunge `catchError` con fallback `of([])`: se il
+ *    backend e spento, l'app mostra "Nessun prodotto" invece di rompersi.
+ *  - I metodi di scrittura propagano l'errore al chiamante: il componente
+ *    decide cosa farne (toast, retry, log).
  */
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
-  /**
-   * Client HTTP iniettato con la funzione `inject()`. In M7.3 lo useremo
-   * anche per POST/PUT/DELETE.
-   */
   private readonly http = inject(HttpClient);
-
-  /**
-   * Base URL dell'endpoint REST esposto da json-server.
-   * In produzione vivrebbe in `environment.ts`, qui hardcoded per semplicita.
-   */
   private readonly baseUrl = 'http://localhost:3000/products';
 
   /**
-   * Ritorna la lista completa dei prodotti.
+   * Lista completa dei prodotti con fallback a lista vuota in caso
+   * di errore di rete o di backend offline.
    *
-   * Il generic `<Product[]>` dice ad Angular: "la risposta JSON e un
-   * array di Product". TypeScript controllera il consumo a valle.
-   *
-   * @returns Observable che emette UNA volta l'array di Product e completa.
+   * @returns Observable che emette Product[] (vuoto se errore).
    */
   getAll(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.baseUrl);
+    return this.http.get<Product[]>(this.baseUrl).pipe(
+      catchError((err: HttpErrorResponse) => {
+        console.error('[ProductService] getAll fallita:', err.message);
+        return of([] as Product[]);
+      }),
+    );
   }
 
   /**
-   * Ritorna il singolo prodotto con l'id dato.
+   * Dettaglio di un singolo prodotto.
    *
-   * Esempio URL chiamata: GET http://localhost:3000/products/3
-   *
-   * @param id - Id numerico del prodotto.
-   * @returns Observable che emette UNA volta il Product e completa.
-   *          Errore HTTP 404 se l'id non esiste.
+   * @param id - Id numerico.
+   * @returns Observable<Product>. Errore 404 se l'id non esiste.
    */
   getById(id: number): Observable<Product> {
     return this.http.get<Product>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * Crea un nuovo prodotto. L'id viene assegnato dal backend, quindi
+   * accettiamo `Omit<Product, 'id'>` come parametro.
+   *
+   * @param product - Dati del nuovo prodotto senza id.
+   * @returns Observable<Product> con la risorsa creata (incluso `id`).
+   */
+  create(product: Omit<Product, 'id'>): Observable<Product> {
+    return this.http.post<Product>(this.baseUrl, product);
+  }
+
+  /**
+   * Sostituisce completamente un prodotto esistente.
+   * Per aggiornamenti PARZIALI usate `patch()` (qui non implementato).
+   *
+   * @param product - Prodotto completo, deve avere l'`id` valorizzato.
+   * @returns Observable<Product> con la risorsa aggiornata.
+   */
+  update(product: Product): Observable<Product> {
+    return this.http.put<Product>(
+      `${this.baseUrl}/${product.id}`,
+      product,
+    );
+  }
+
+  /**
+   * Rimuove un prodotto. Il backend tipicamente risponde con 200 o 204
+   * e payload vuoto: tipiamo la risposta come `void`.
+   *
+   * @param id - Id del prodotto da eliminare.
+   * @returns Observable<void> che completa al successo della DELETE.
+   */
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }
