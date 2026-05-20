@@ -1,0 +1,27 @@
+<!--
+  Template di ProductsList (LAB 3.2).
+  Il container orchestra: itera `products` e per ognuno renderizza un
+  presentational `<app-product-card>`. Il `[product]` (input) scende,
+  l'`(addToCart)` (output) sale.
+-->
+<div class="toolbar">
+  <p class="count">Prodotti in catalogo: <strong>{{ productCount }}</strong></p>
+  <button type="button" class="toolbar-btn" (click)="clearProducts()">
+    Svuota catalogo
+  </button>
+</div>
+
+<section class="cards-grid">
+  @for (product of products; track product.id) {
+    <app-product-card
+      [product]="product"
+      (addToCart)="addToCart($event)"
+    />
+  } @empty {
+    <p class="empty-state">
+      Nessun prodotto in catalogo.
+      <br />
+      <small>Ricarica la pagina per riavviare la demo.</small>
+    </p>
+  }
+</section>

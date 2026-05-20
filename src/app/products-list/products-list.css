@@ -1,0 +1,44 @@
+/*
+ * Stili di ProductsList (LAB 3.2).
+ */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.count {
+  margin: 0;
+  color: #333;
+}
+
+.toolbar-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #DD0031;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #DD0031;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toolbar-btn:hover {
+  background-color: #DD0031;
+  color: #fff;
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  width: 100%;
+}

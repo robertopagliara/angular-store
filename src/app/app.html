@@ -1,43 +1,19 @@
 <!--
-  Template del componente radice App.
-
-  LAB 3.1: ProductCard riceve dati via `[product]="p"` (property binding,
-  parentesi quadre) ed emette eventi via `(addToCart)` (event binding,
-  parentesi tonde). $event contiene il payload dell'output.
+  Template del componente radice App (LAB 3.2).
+  Shell minimale: header brand, container con la lista prodotti,
+  footer informativo. App non gestisce piu lo stato del catalogo.
 -->
 <header class="store-header">
-  <h1>Benvenuto in {{ storeName }}</h1>
-  <p>
-    Hai <strong>{{ productCount }}</strong> prodotti in catalogo.
-    Prezzi mostrati in {{ currency }}.
-  </p>
-
-  <button type="button" class="header-btn" (click)="clearProducts()">
-    Svuota catalogo
-  </button>
+  <h1>{{ storeName }}</h1>
+  <p>Prezzi mostrati in {{ currency }}.</p>
 </header>
 
 <main>
   <!--
-    LAB 3.1 - Lista prodotti delegando il rendering al figlio.
-    Ogni iterazione del `@for` istanzia un `<app-product-card>` con il
-    proprio `[product]="product"`. L'output `(addToCart)` viene
-    catturato dal padre: `$event` e il payload (Product).
+    Container della feature catalogo: gestisce stato, fetch (M7) e
+    orchestrazione delle ProductCard.
   -->
-  <section class="cards-grid">
-    @for (product of products; track product.id) {
-      <app-product-card
-        [product]="product"
-        (addToCart)="onAddToCart($event)"
-      />
-    } @empty {
-      <p class="empty-state">
-        Nessun prodotto in catalogo.
-        <br />
-        <small>Ricarica la pagina per riavviare la demo.</small>
-      </p>
-    }
-  </section>
+  <app-products-list />
 
   <router-outlet />
 </main>
