@@ -1,0 +1,33 @@
+/*
+ * Stili del componente radice (LAB 1.1).
+ * Ogni componente Angular ha CSS isolato per "view encapsulation":
+ * le classi qui dichiarate valgono SOLO dentro il template di App.
+ */
+.store-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 2px solid #DD0031;
+  background-color: #f7f7f7;
+}
+
+.store-header h1 {
+  margin: 0 0 0.5rem 0;
+  color: #DD0031;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.store-header p {
+  margin: 0;
+  color: #333;
+}
+
+main {
+  padding: 2rem;
+  min-height: 60vh;
+}
+
+.store-footer {
+  padding: 1rem 2rem;
+  border-top: 1px solid #ddd;
+  color: #666;
+  text-align: center;
+}
