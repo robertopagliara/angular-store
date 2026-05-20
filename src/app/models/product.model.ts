@@ -2,9 +2,9 @@
  * Modello di dominio per un Prodotto del catalogo AngularStore.
  *
  * Definito come `interface` (non come `class`) per due motivi:
- *  - in Angular i modelli di dati passano "di mano" tra padre, figlio e
- *    service: un'interface descrive la forma del dato senza overhead a
- *    runtime (in JavaScript scompare in compilazione).
+ *  - i modelli passano "di mano" tra padre, figlio e service: l'interface
+ *    descrive la forma del dato senza overhead a runtime (in JavaScript
+ *    scompare in compilazione).
  *  - costruire oggetti letterali `{ id, name, ... }` e piu pratico che
  *    `new Product(...)`.
  */
@@ -22,13 +22,19 @@ export interface Product {
 
   /**
    * Prezzo in unita della valuta corrente (EUR per il corso).
-   * La formattazione visiva avverra con la `currency` pipe in M5.
+   * In M5 lo formatteremo con la `currency` pipe.
    */
   price: number;
 
   /**
    * Flag di disponibilita in magazzino.
-   * Mostrato come badge "Disponibile"/"Esaurito" via `@if`.
    */
   inStock: boolean;
+
+  /**
+   * Descrizione testuale del prodotto (opzionale).
+   * Da M5 viene mostrata in versione "preview" tagliata con la
+   * `slice` pipe nei primi 80 caratteri.
+   */
+  description?: string;
 }

@@ -1,28 +1,47 @@
 <!--
-  Template di ProductCard (LAB 3.1).
+  Template di ProductCard (LAB 5.1).
 
-  Notare l'accesso al signal input con le PARENTESI: `product()` ritorna
-  il Product corrente, da cui leggiamo le proprieta con il punto.
-  Senza parentesi, accederesti alla funzione signal stessa, non al valore.
+  Esempi di pipe applicate:
+   - `{{ value | uppercase }}` per la string in maiuscolo.
+   - `{{ value | currency:'EUR':'symbol':'1.2-2' }}` per la valuta.
+   - `{{ value | date:'dd/MM/yyyy HH:mm' }}` per la data formattata.
+   - `{{ value | slice:0:80 }}` per troncare la stringa.
+   - `{{ value | json }}` per debug.
+
+  La concatenazione di piu pipe segue il flusso `| pipe1 | pipe2`:
+  l'output della prima diventa l'input della seconda.
 -->
 <article class="card">
-  <h3 class="card-title">{{ product().name }}</h3>
-  <p class="card-price">{{ product().price }} EUR</p>
+  <h3 class="card-title">{{ product().name | uppercase }}</h3>
 
-  <!--
-    Etichetta di disponibilita: `@if` legge `product().inStock`.
-  -->
+  <p class="card-price">
+    {{ product().price | currency:'EUR':'symbol':'1.2-2' }}
+  </p>
+
+  @if (product().description; as desc) {
+    <p class="card-desc">{{ desc | slice:0:80 }}{{ desc.length > 80 ? '...' : '' }}</p>
+  }
+
   @if (product().inStock) {
     <p class="card-stock card-stock--ok">Disponibile</p>
   } @else {
     <p class="card-stock card-stock--ko">Esaurito</p>
   }
 
-  <!--
-    Event binding: alla pressione del bottone chiamiamo `onAdd()` che
-    a sua volta emette l'OUTPUT `addToCart` con il prodotto corrente.
-  -->
+  <p class="card-meta">
+    Aggiornata il {{ lastUpdated | date:'dd/MM/yyyy HH:mm' }}
+  </p>
+
   <button type="button" class="card-cta" (click)="onAdd()">
     Aggiungi al carrello
   </button>
+
+  <!--
+    Blocco di debug: la json pipe serializza l'oggetto signal-letto
+    `product()` in stringa formattata. NON lasciare in produzione.
+  -->
+  <details class="card-debug">
+    <summary>Debug (json pipe)</summary>
+    <pre>{{ product() | json }}</pre>
+  </details>
 </article>

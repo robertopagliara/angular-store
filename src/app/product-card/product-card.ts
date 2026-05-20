@@ -1,49 +1,44 @@
+import {
+  CurrencyPipe,
+  DatePipe,
+  JsonPipe,
+  SlicePipe,
+  UpperCasePipe,
+} from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Product } from '../models/product.model';
 
 /**
- * ProductCard - card di un prodotto (versione LAB 3.1).
+ * ProductCard - card di un prodotto (LAB 5.1).
  *
- * Componente PRESENTATIONAL ("dumb"): non sa da dove vengono i dati
- * ne cosa fa il padre con gli eventi che emette. La sua unica
- * responsabilita e visualizzare un `Product` e segnalare le interazioni
- * dell'utente al componente padre.
+ * Componente presentational signal-based con uso esteso delle
+ * PIPE BUILT-IN di Angular per formattare i dati nel template:
+ *  - `uppercase` per il nome
+ *  - `currency:'EUR':'symbol':'1.2-2'` per il prezzo
+ *  - `date:'dd/MM/yyyy HH:mm'` per la data di ultimo aggiornamento
+ *  - `slice:0:80` per troncare la descrizione lunga
+ *  - `json` per il debug visivo del prodotto (rimuovi in produzione)
  *
- * Pattern signal-based Angular moderno:
- *  - `input.required<Product>()` per ricevere il prodotto dal padre.
- *    Il `.required` rende l'input obbligatorio: TypeScript blocca il
- *    padre se omette il binding `[product]`.
- *  - `output<Product>()` per emettere eventi al padre. Quando l'utente
- *    clicca "Aggiungi al carrello" emettiamo l'intero Product.
- *
- * I valori si LEGGONO chiamandoli come funzione: `product()` ritorna
- * il `Product`, `product().name` la sua proprieta name.
+ * Le pipe in Angular standalone si importano nell'array `imports` del
+ * decoratore, una per ciascuna pipe usata nel template.
  */
 @Component({
   selector: 'app-product-card',
-  imports: [],
+  imports: [CurrencyPipe, DatePipe, JsonPipe, SlicePipe, UpperCasePipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
 export class ProductCard {
-  /**
-   * Input obbligatorio: il prodotto da renderizzare.
-   * Nel padre si passa con property binding `[product]="myProduct"`.
-   */
   readonly product = input.required<Product>();
-
-  /**
-   * Output emesso al click sul bottone "Aggiungi al carrello".
-   * Il payload e il prodotto corrente: il padre puo aggiungerlo
-   * direttamente al suo stato (carrello, log, analytics).
-   */
   readonly addToCart = output<Product>();
 
   /**
-   * Handler del click del bottone.
-   * Notare `this.product()` con le parentesi: stiamo LEGGENDO il valore
-   * corrente dell'input signal-based.
+   * Timestamp di ultimo refresh della card.
+   * Valorizzato alla creazione del componente: usato per dimostrare
+   * la `date` pipe con formato custom.
    */
+  protected readonly lastUpdated = new Date();
+
   protected onAdd(): void {
     this.addToCart.emit(this.product());
   }
