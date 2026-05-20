@@ -7,6 +7,7 @@ import {
 } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Product } from '../models/product.model';
+import { DiscountPipe } from '../pipes/discount-pipe';
 
 /**
  * ProductCard - card di un prodotto (LAB 5.1).
@@ -24,7 +25,14 @@ import { Product } from '../models/product.model';
  */
 @Component({
   selector: 'app-product-card',
-  imports: [CurrencyPipe, DatePipe, JsonPipe, SlicePipe, UpperCasePipe],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    JsonPipe,
+    SlicePipe,
+    UpperCasePipe,
+    DiscountPipe,
+  ],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })

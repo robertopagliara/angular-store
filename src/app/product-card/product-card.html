@@ -18,6 +18,17 @@
     {{ product().price | currency:'EUR':'symbol':'1.2-2' }}
   </p>
 
+  <!--
+    LAB 5.2 - concatenazione di pipe:
+     1. `discount:15` applica lo sconto del 15% sul prezzo.
+     2. `currency:'EUR':'symbol':'1.2-2'` formatta il risultato.
+    L'output di `discount` (number) entra in `currency` (number -> string).
+  -->
+  <p class="card-discount">
+    Scontato 15%:
+    {{ product().price | discount:15 | currency:'EUR':'symbol':'1.2-2' }}
+  </p>
+
   @if (product().description; as desc) {
     <p class="card-desc">{{ desc | slice:0:80 }}{{ desc.length > 80 ? '...' : '' }}</p>
   }
