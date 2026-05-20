@@ -33,6 +33,31 @@
     }
   </section>
 
+  <!--
+    LAB 4.2 - ProductDetail con fetch mock e ngOnChanges.
+    L'input HTML aggiorna `selectedId` via event binding (input).
+    `@if (selectedId > 0)` monta/smonta il componente: variando l'id
+    si vede ngOnChanges, portandolo a 0 si vede ngOnDestroy.
+  -->
+  <section class="detail-area">
+    <h2>Product detail playground</h2>
+    <label>
+      Id da caricare:
+      <input
+        type="number"
+        min="0"
+        [value]="selectedId"
+        (input)="onSelectedIdInput($event)"
+      />
+    </label>
+
+    @if (selectedId > 0) {
+      <app-product-detail [productId]="selectedId" />
+    } @else {
+      <p class="hint">Inserisci un id maggiore di 0 per caricare un prodotto.</p>
+    }
+  </section>
+
   <router-outlet />
 </main>
 

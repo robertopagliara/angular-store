@@ -1,0 +1,21 @@
+.detail-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #DD0031;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.detail-box h3 {
+  margin: 0 0 0.5rem 0;
+  color: #DD0031;
+}
+
+.detail-box p {
+  margin: 0.25rem 0;
+}
+
+.loading {
+  color: #777;
+  font-style: italic;
+}

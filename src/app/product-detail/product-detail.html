@@ -1,0 +1,21 @@
+<!--
+  Template di ProductDetail (LAB 4.2).
+
+  Loading state pattern:
+   - `@if (product)`: dettagli del prodotto caricato.
+   - `@else`: placeholder "Caricamento..." mostrato finche il fetch
+     simulato non valorizza `product`.
+-->
+<div class="detail-box">
+  @if (product) {
+    <h3>{{ product.name }}</h3>
+    <p>ID: {{ product.id }}</p>
+    <p>Prezzo: {{ product.price }} EUR</p>
+    <p>
+      Stato:
+      <strong>{{ product.inStock ? 'in stock' : 'esaurito' }}</strong>
+    </p>
+  } @else {
+    <p class="loading">Caricamento prodotto {{ productId }}...</p>
+  }
+</div>

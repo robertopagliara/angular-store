@@ -2,20 +2,20 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ProductsList } from './products-list/products-list';
 import { Diagnostic } from './diagnostic/diagnostic';
+import { ProductDetail } from './product-detail/product-detail';
 
 /**
  * Componente radice dell'applicazione AngularStore.
  *
- * In aggiunta al pattern container/presentational consolidato in LAB 3.2,
- * LAB 4.1 monta un `Diagnostic` controllato da `@if` per OSSERVARE
- * l'ordine dei lifecycle hook nella console del browser:
- *  - constructor -> ngOnChanges -> ngOnInit -> ngAfterViewInit
- *  - su cambio label: ngOnChanges
- *  - su toggle off: ngOnDestroy
+ * Aggiunge il playground di LAB 4.2:
+ *  - input numerico legato a `selectedId` (event binding "input")
+ *  - `<app-product-detail>` montato solo se `selectedId > 0`
+ *  - cambiando l'id si innesca `ngOnChanges` nel figlio
+ *  - portando a 0 si smonta il figlio e parte `ngOnDestroy`
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ProductsList, Diagnostic],
+  imports: [RouterOutlet, ProductsList, Diagnostic, ProductDetail],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -24,33 +24,36 @@ export class App {
   protected readonly storeName = 'AngularStore';
   protected readonly currency = 'EUR';
 
-  /**
-   * Flag che monta/smonta Diagnostic con `@if`. Toggle = forza la
-   * creazione/distruzione del componente -> innesca i lifecycle hook.
-   */
+  /** Diagnostic playground (LAB 4.1). */
   protected show = true;
-
-  /**
-   * Valore corrente dell'input `label` passato a Diagnostic.
-   * Modificarlo innesca `ngOnChanges` nel figlio (perche usa @Input
-   * classico). Su `input()` signal-based servirebbe `effect()`.
-   */
   protected myLabel = 'Demo';
 
   /**
-   * Inverte la visibilita di Diagnostic.
-   * Conseguenze osservabili in console:
-   *  - on -> off: si attiva `ngOnDestroy`
-   *  - off -> on: nuova istanza, partono constructor/onChanges/onInit/afterViewInit
+   * Id del prodotto selezionato per il dettaglio (LAB 4.2).
+   * 0 = nessuna selezione: ProductDetail non viene renderizzato.
    */
+  protected selectedId = 0;
+
   protected toggleShow(): void {
     this.show = !this.show;
   }
 
-  /**
-   * Alterna l'input `label` tra due valori per innescare `ngOnChanges`.
-   */
   protected toggleLabel(): void {
     this.myLabel = this.myLabel === 'Demo' ? 'Lab 4.1' : 'Demo';
+  }
+
+  /**
+   * Handler dell'evento `input` sull'input numerico.
+   *
+   * Convertiamo manualmente il valore in number perche un input HTML
+   * espone sempre `value: string`. Senza FormsModule (M6) non possiamo
+   * ancora usare `[(ngModel)]`: useremo property+event binding.
+   *
+   * @param event - L'evento DOM emesso dall'input number.
+   */
+  protected onSelectedIdInput(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const parsed = Number(target.value);
+    this.selectedId = Number.isFinite(parsed) ? parsed : 0;
   }
 }

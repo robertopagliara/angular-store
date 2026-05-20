@@ -128,6 +128,40 @@ main {
   color: #fff;
 }
 
+/* LAB 4.2 - playground per ProductDetail. */
+.detail-area {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.detail-area h2 {
+  margin: 0 0 1rem 0;
+  color: #DD0031;
+}
+
+.detail-area label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-area input[type='number'] {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 80px;
+}
+
+.hint {
+  color: #777;
+  font-style: italic;
+  margin: 0;
+}
+
 .store-footer {
   padding: 1rem 2rem;
   border-top: 1px solid #ddd;
