@@ -1,19 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ProductsList } from './products-list/products-list';
 import { Diagnostic } from './diagnostic/diagnostic';
 import { ProductDetail } from './product-detail/product-detail';
 import { SearchForm } from './search-form/search-form';
 import { SearchBox } from './search-box/search-box';
+import { CartService } from './services/cart.service';
 
 /**
  * Componente radice dell'applicazione AngularStore.
  *
- * Aggiunge il playground di LAB 4.2:
- *  - input numerico legato a `selectedId` (event binding "input")
- *  - `<app-product-detail>` montato solo se `selectedId > 0`
- *  - cambiando l'id si innesca `ngOnChanges` nel figlio
- *  - portando a 0 si smonta il figlio e parte `ngOnDestroy`
+ * Da LAB 8.2 inietta `CartService` per mostrare nel header il contatore
+ * globale del carrello + il totale formattato con `currency` pipe.
+ *
+ * Esempio della potenza dei signal: quando un componente "altro" da
+ * qualche parte (ProductsList) chiama `cartService.add(...)`, il
+ * template di App si aggiorna automaticamente. Niente subscribe,
+ * niente change detection manuale, niente BehaviorSubject.
  */
 @Component({
   selector: 'app-root',
@@ -24,11 +28,19 @@ import { SearchBox } from './search-box/search-box';
     ProductDetail,
     SearchForm,
     SearchBox,
+    CurrencyPipe,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
+  /**
+   * Service di carrello esposto come `protected` per consentire al
+   * template di leggere `cartService.count()` e `cartService.total()`.
+   * Lo stato vero vive nel service, App lo legge.
+   */
+  protected readonly cartService = inject(CartService);
+
   protected readonly title = signal('angularstore-solution');
   protected readonly storeName = 'AngularStore';
   protected readonly currency = 'EUR';
@@ -37,10 +49,7 @@ export class App {
   protected show = true;
   protected myLabel = 'Demo';
 
-  /**
-   * Id del prodotto selezionato per il dettaglio (LAB 4.2).
-   * 0 = nessuna selezione: ProductDetail non viene renderizzato.
-   */
+  /** ProductDetail playground (LAB 4.2). */
   protected selectedId = 0;
 
   protected toggleShow(): void {
@@ -51,15 +60,6 @@ export class App {
     this.myLabel = this.myLabel === 'Demo' ? 'Lab 4.1' : 'Demo';
   }
 
-  /**
-   * Handler dell'evento `input` sull'input numerico.
-   *
-   * Convertiamo manualmente il valore in number perche un input HTML
-   * espone sempre `value: string`. Senza FormsModule (M6) non possiamo
-   * ancora usare `[(ngModel)]`: useremo property+event binding.
-   *
-   * @param event - L'evento DOM emesso dall'input number.
-   */
   protected onSelectedIdInput(event: Event): void {
     const target = event.target as HTMLInputElement;
     const parsed = Number(target.value);

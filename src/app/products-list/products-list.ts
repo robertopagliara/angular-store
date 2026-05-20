@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Product } from '../models/product.model';
 import { ProductCard } from '../product-card/product-card';
+import { CartService } from '../services/cart.service';
 import { ProductService } from '../services/product.service';
 
 /**
@@ -24,6 +25,7 @@ import { ProductService } from '../services/product.service';
 })
 export class ProductsList implements OnInit {
   private readonly productService = inject(ProductService);
+  private readonly cartService = inject(CartService);
 
   /**
    * Signal interno con la lista corrente.
@@ -81,9 +83,13 @@ export class ProductsList implements OnInit {
 
   /**
    * Handler dell'output `addToCart` emesso da ProductCard.
+   * Da LAB 8.2 inoltra al `CartService`, che aggiorna lo stato globale.
+   * Header e altri componenti che leggono `cartService.count()` si
+   * aggiornano automaticamente (reattivita signal-based).
    */
   protected addToCart(product: Product): void {
-    console.log('[ProductsList] Aggiungi al carrello:', product);
+    this.cartService.add(product);
+    console.log('[ProductsList] Aggiunto al carrello:', product.name);
   }
 
   /**

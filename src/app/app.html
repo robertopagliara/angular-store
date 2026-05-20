@@ -4,6 +4,17 @@
 <header class="store-header">
   <h1>{{ storeName }}</h1>
   <p>Prezzi mostrati in {{ currency }}.</p>
+
+  <!--
+    LAB 8.2 - Badge globale del carrello.
+    Legge i signal `count` e `total` del CartService: si aggiornano
+    automaticamente quando un altro componente chiama `cart.add(...)`.
+  -->
+  <div class="cart-badge">
+    Carrello:
+    <strong>{{ cartService.count() }}</strong> articoli /
+    <strong>{{ cartService.total() | currency:'EUR':'symbol':'1.2-2' }}</strong>
+  </div>
 </header>
 
 <main>

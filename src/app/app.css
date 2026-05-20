@@ -22,6 +22,19 @@
   color: #333;
 }
 
+.cart-badge {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  background-color: #DD0031;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.cart-badge strong {
+  font-weight: bold;
+}
+
 .header-btn {
   align-self: flex-start;
   padding: 0.4rem 0.8rem;
