@@ -1,21 +1,71 @@
 .detail-box {
   margin-top: 1rem;
-  padding: 1rem;
+  padding: 1.5rem;
   border: 1px solid #DD0031;
   border-radius: 8px;
   background-color: #fff;
 }
 
-.detail-box h3 {
+.detail-box h2 {
   margin: 0 0 0.5rem 0;
   color: #DD0031;
 }
 
-.detail-box p {
-  margin: 0.25rem 0;
+.detail-id {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.detail-price {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+}
+
+.detail-desc {
+  margin: 0 0 0.5rem 0;
+  color: #444;
+  line-height: 1.4;
+}
+
+.detail-stock {
+  margin: 0 0 1rem 0;
+}
+
+.back-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #DD0031;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #DD0031;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.back-btn:hover {
+  background-color: #DD0031;
+  color: #fff;
 }
 
 .loading {
   color: #777;
   font-style: italic;
+  margin: 0;
+}
+
+.error {
+  color: #c62828;
+  margin: 0 0 1rem 0;
+}
+
+.back-link {
+  color: #DD0031;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
 }

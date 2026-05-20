@@ -57,6 +57,17 @@
   </div>
 
   <!--
+    LAB 9.1 - link al dettaglio. Sintassi array di routerLink:
+    il primo elemento e il path, gli altri sono i parametri.
+  -->
+  <a
+    class="card-detail-link"
+    [routerLink]="['/products', product().id]"
+  >
+    Vedi dettaglio &raquo;
+  </a>
+
+  <!--
     Blocco di debug: la json pipe serializza l'oggetto signal-letto
     `product()` in stringa formattata. NON lasciare in produzione.
   -->

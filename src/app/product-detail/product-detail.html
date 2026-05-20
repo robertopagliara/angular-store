@@ -1,21 +1,31 @@
 <!--
-  Template di ProductDetail (LAB 4.2).
-
-  Loading state pattern:
-   - `@if (product)`: dettagli del prodotto caricato.
-   - `@else`: placeholder "Caricamento..." mostrato finche il fetch
-     simulato non valorizza `product`.
+  Template di ProductDetail (LAB 9.1).
+  Stato gestito con signal locali:
+   - `errorMessage()` non-null -> errore visibile
+   - `product()` definito -> dettagli
+   - altrimenti -> stato di loading
 -->
 <div class="detail-box">
-  @if (product) {
-    <h3>{{ product.name }}</h3>
-    <p>ID: {{ product.id }}</p>
-    <p>Prezzo: {{ product.price }} EUR</p>
-    <p>
-      Stato:
-      <strong>{{ product.inStock ? 'in stock' : 'esaurito' }}</strong>
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+    <a routerLink="/products" class="back-link">Torna al catalogo</a>
+  } @else if (product(); as p) {
+    <h2>{{ p.name }}</h2>
+    <p class="detail-id">ID: {{ p.id }}</p>
+    <p class="detail-price">
+      Prezzo: {{ p.price | currency:'EUR':'symbol':'1.2-2' }}
     </p>
+    @if (p.description) {
+      <p class="detail-desc">{{ p.description }}</p>
+    }
+    <p class="detail-stock">
+      Stato: <strong>{{ p.inStock ? 'in stock' : 'esaurito' }}</strong>
+    </p>
+
+    <button type="button" class="back-btn" (click)="backToList()">
+      Torna alla lista
+    </button>
   } @else {
-    <p class="loading">Caricamento prodotto {{ productId }}...</p>
+    <p class="loading">Caricamento dettaglio prodotto...</p>
   }
 </div>

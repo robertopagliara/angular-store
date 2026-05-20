@@ -1,15 +1,31 @@
 <!--
-  Template del componente radice App (LAB 4.1).
+  Shell della SPA AngularStore (LAB 9.1).
+  Header con brand + NavBar + badge carrello.
+  <router-outlet /> e il "buco" dove Angular monta il componente
+  della route attiva (Home, ProductsList, ProductDetail, NotFound).
 -->
 <header class="store-header">
-  <h1>{{ storeName }}</h1>
-  <p>Prezzi mostrati in {{ currency }}.</p>
+  <div class="brand">
+    <h1>{{ storeName }}</h1>
+  </div>
 
-  <!--
-    LAB 8.2 - Badge globale del carrello.
-    Legge i signal `count` e `total` del CartService: si aggiornano
-    automaticamente quando un altro componente chiama `cart.add(...)`.
-  -->
+  <nav class="navbar">
+    <!--
+      routerLink + routerLinkActive: la classe `active` viene aggiunta
+      al link la cui URL corrisponde all'URL attiva.
+      `routerLinkActiveOptions={ exact: true }` evita che '/' rimanga
+      sempre attivo (di default e match di prefisso).
+    -->
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Home
+    </a>
+    <a routerLink="/products" routerLinkActive="active">Catalogo</a>
+  </nav>
+
   <div class="cart-badge">
     Carrello:
     <strong>{{ cartService.count() }}</strong> articoli /
@@ -18,77 +34,10 @@
 </header>
 
 <main>
-  <app-products-list />
-
   <!--
-    Area dedicata al LAB 4.1 (lifecycle hooks).
-    Toggle e cambio label permettono di osservare gli hook in console.
+    Il router-outlet renderizza il componente associato alla route
+    corrente. Tutto il resto della shell (header, footer) resta stabile.
   -->
-  <section class="diagnostic-area">
-    <h2>Diagnostic playground</h2>
-    <div class="diagnostic-controls">
-      <button type="button" (click)="toggleShow()">
-        {{ show ? 'Nascondi' : 'Mostra' }} diagnostic
-      </button>
-      <button type="button" (click)="toggleLabel()">
-        Cambia label (attuale: {{ myLabel }})
-      </button>
-    </div>
-
-    <!--
-      `@if (show)` distrugge e ricrea l'istanza al cambio di valore.
-      All'OFF: ngOnDestroy. All'ON: nuovo ciclo constructor/onInit/...
-    -->
-    @if (show) {
-      <app-diagnostic [label]="myLabel" />
-    }
-  </section>
-
-  <!--
-    LAB 4.2 - ProductDetail con fetch mock e ngOnChanges.
-    L'input HTML aggiorna `selectedId` via event binding (input).
-    `@if (selectedId > 0)` monta/smonta il componente: variando l'id
-    si vede ngOnChanges, portandolo a 0 si vede ngOnDestroy.
-  -->
-  <section class="detail-area">
-    <h2>Product detail playground</h2>
-    <label>
-      Id da caricare:
-      <input
-        type="number"
-        min="0"
-        [value]="selectedId"
-        (input)="onSelectedIdInput($event)"
-      />
-    </label>
-
-    @if (selectedId > 0) {
-      <app-product-detail [productId]="selectedId" />
-    } @else {
-      <p class="hint">Inserisci un id maggiore di 0 per caricare un prodotto.</p>
-    }
-  </section>
-
-  <!--
-    LAB 6 - Form di ricerca prodotti (Reactive Forms).
-    Il componente SearchForm gestisce il proprio FormGroup; per ora si
-    limita a loggare il submit in console.
-  -->
-  <section class="search-area">
-    <h2>Ricerca prodotti</h2>
-    <app-search-form />
-  </section>
-
-  <!--
-    LAB 8.1 - Search reattiva: la SearchBox costruisce la pipeline
-    RxJS (debounceTime + distinctUntilChanged + filter + switchMap)
-    e mostra i risultati live mentre l'utente digita.
-  -->
-  <section class="search-area">
-    <h2>Search reattiva (LAB 8.1)</h2>
-    <app-search-box />
-  </section>
-
   <router-outlet />
 </main>
 

@@ -6,20 +6,18 @@ import {
   UpperCasePipe,
 } from '@angular/common';
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Product } from '../models/product.model';
 import { DiscountPipe } from '../pipes/discount-pipe';
 
 /**
- * ProductCard - card di un prodotto (LAB 7.3).
+ * ProductCard - card di un prodotto (LAB 9.1).
  *
- * Aggiunge l'output `deleted` per segnalare al padre la richiesta di
- * eliminazione del prodotto corrente. La logica di delete reale resta
- * al container (ProductsList): la card non sa nulla di HTTP.
+ * Da LAB 9.1 mostra un link "Vedi dettaglio" con `routerLink` dinamico
+ * basato sull'id del prodotto. Sintassi array:
+ *   [routerLink]="['/products', product().id]" -> /products/<id>
  *
- * Strategia di display sempre la stessa:
- *  - signal-based input.required<Product>()
- *  - lettura del valore con `product()`
- *  - pipe in cascata per la formattazione
+ * RouterLink e importato esplicitamente nel decoratore (standalone).
  */
 @Component({
   selector: 'app-product-card',
@@ -30,6 +28,7 @@ import { DiscountPipe } from '../pipes/discount-pipe';
     SlicePipe,
     UpperCasePipe,
     DiscountPipe,
+    RouterLink,
   ],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
@@ -37,12 +36,6 @@ import { DiscountPipe } from '../pipes/discount-pipe';
 export class ProductCard {
   readonly product = input.required<Product>();
   readonly addToCart = output<Product>();
-
-  /**
-   * Output emesso quando l'utente clicca "Elimina" sulla card.
-   * Payload: l'`id` numerico del prodotto da eliminare (basta quello
-   * al container per chiamare `productService.delete(id)`).
-   */
   readonly deleted = output<number>();
 
   protected readonly lastUpdated = new Date();
@@ -51,9 +44,6 @@ export class ProductCard {
     this.addToCart.emit(this.product());
   }
 
-  /**
-   * Emette l'output `deleted` con l'id del prodotto corrente.
-   */
   protected onDelete(): void {
     this.deleted.emit(this.product().id);
   }

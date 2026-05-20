@@ -1,0 +1,27 @@
+<!--
+  Home page (LAB 9.1) + demo dei moduli precedenti.
+-->
+<section class="hero">
+  <h2>Benvenuto in AngularStore</h2>
+  <p>
+    Demo completa per il corso Angular 44h.
+    <br />
+    Esplora il catalogo, cerca un prodotto o aggiungi qualcosa al carrello.
+  </p>
+  <a routerLink="/products" class="cta">Vai al catalogo</a>
+</section>
+
+<!--
+  Sezioni demo: dimostrano i pattern dei moduli precedenti.
+  In una vera app sarebbero in route dedicate; qui le aggreghiamo
+  sulla home per non perdere le esercitazioni.
+-->
+<section class="demo">
+  <h3>Search prodotti (LAB 6 - Reactive Forms)</h3>
+  <app-search-form />
+</section>
+
+<section class="demo">
+  <h3>Search reattiva (LAB 8.1 - RxJS)</h3>
+  <app-search-box />
+</section>
