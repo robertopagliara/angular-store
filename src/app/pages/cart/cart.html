@@ -1,0 +1,61 @@
+<!--
+  Vista del carrello.
+  Reagisce automaticamente ai signal di CartService: ogni `add` o
+  `remove` dal resto dell'app aggiorna questa pagina senza bisogno
+  di sottoscrizioni manuali.
+-->
+<section class="cart">
+  <header class="cart-header">
+    <h2>Il tuo carrello</h2>
+    <p class="cart-summary">
+      <strong>{{ cartService.count() }}</strong> articoli
+    </p>
+  </header>
+
+  @if (cartService.items().length > 0) {
+    <ul class="cart-list">
+      @for (item of cartService.items(); track $index) {
+        <li class="cart-row">
+          <div class="cart-row-info">
+            <span class="cart-row-name">{{ item.name }}</span>
+            <span class="cart-row-price">
+              {{ item.price | currency:'EUR':'symbol':'1.2-2' }}
+            </span>
+          </div>
+          <!--
+            La track expression e' `$index` perche lo stesso prodotto
+            puo' apparire piu volte nel carrello (item.id non e' univoco).
+          -->
+          <button
+            type="button"
+            class="cart-remove"
+            (click)="cartService.remove(item.id)"
+          >
+            Rimuovi
+          </button>
+        </li>
+      }
+    </ul>
+
+    <footer class="cart-footer">
+      <p class="cart-total">
+        Totale:
+        <strong>
+          {{ cartService.total() | currency:'EUR':'symbol':'1.2-2' }}
+        </strong>
+      </p>
+      <button
+        type="button"
+        class="cart-clear"
+        (click)="cartService.clear()"
+      >
+        Svuota carrello
+      </button>
+    </footer>
+  } @else {
+    <div class="cart-empty">
+      <p>Il carrello e vuoto.</p>
+      <a routerLink="/products" class="cart-cta">Vai al catalogo</a>
+    </div>
+  }
+</section>

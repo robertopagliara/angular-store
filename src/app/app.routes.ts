@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { Cart } from './pages/cart/cart';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 
@@ -36,6 +37,11 @@ export const routes: Routes = [
       import('./features/products/products.routes').then(
         (m) => m.PRODUCTS_ROUTES,
       ),
+  },
+  {
+    path: 'cart',
+    component: Cart,
+    title: 'AngularStore - Carrello',
   },
   {
     // wildcard catch-all: SEMPRE ultima entry.

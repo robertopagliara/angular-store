@@ -26,11 +26,20 @@
     <a routerLink="/products" routerLinkActive="active">Catalogo</a>
   </nav>
 
-  <div class="cart-badge">
+  <!--
+    Badge cliccabile: porta alla pagina /cart con la vista dettaglio
+    del carrello. routerLinkActive evidenzia il link quando la
+    pagina corrente e /cart.
+  -->
+  <a
+    routerLink="/cart"
+    routerLinkActive="cart-badge--active"
+    class="cart-badge"
+  >
     Carrello:
     <strong>{{ cartService.count() }}</strong> articoli /
     <strong>{{ cartService.total() | currency:'EUR':'symbol':'1.2-2' }}</strong>
-  </div>
+  </a>
 </header>
 
 <main>
