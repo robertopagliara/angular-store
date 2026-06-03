@@ -25,7 +25,7 @@ import { Product } from '../models/product.model';
 })
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:3000/products';
+  private readonly baseUrl = '/api/products';
 
   /**
    * Lista completa dei prodotti con fallback a lista vuota in caso
