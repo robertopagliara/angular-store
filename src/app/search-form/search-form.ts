@@ -1,5 +1,5 @@
-import { JsonPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { CurrencyPipe, JsonPipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -8,6 +8,8 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { Product } from '../models/product.model';
+import { ProductService } from '../services/product.service';
 
 /**
  * Validatore custom: impedisce di usare "test" come query di ricerca.
@@ -44,12 +46,16 @@ function forbiddenWordValidator(
  */
 @Component({
   selector: 'app-search-form',
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule, JsonPipe, CurrencyPipe],
   templateUrl: './search-form.html',
   styleUrl: './search-form.css',
 })
 export class SearchForm {
   private readonly fb = inject(FormBuilder);
+  private readonly productService = inject(ProductService);
+
+  /** Risultati della ricerca aggiornati in tempo reale. */
+  protected readonly results = signal<Product[]>([]);
 
   /**
    * FormGroup principale.
@@ -82,6 +88,7 @@ export class SearchForm {
       .pipe(takeUntilDestroyed())
       .subscribe((value) => {
         console.log('[SearchForm] query cambiata:', value);
+        this.results.set(this.productService.search(value ?? ''));
       });
   }
 

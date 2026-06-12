@@ -113,4 +113,16 @@ export class ProductService {
         }),
       );
   }
+
+  /**
+   * Filtra i prodotti per nome (case-insensitive, ricerca parziale).
+   *
+   * @param query - La stringa da cercare nel nome del prodotto.
+   * @returns Lista di Product il cui nome contiene la query.
+   */
+  search(query: string): Product[] {
+    const q = query.trim().toLowerCase();
+    if (!q) return [...this.products];
+    return this.products.filter((p) => p.name.toLowerCase().includes(q));
+  }
 }

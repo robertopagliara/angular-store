@@ -58,6 +58,16 @@
   </button>
 </form>
 
+@if (results().length > 0) {
+  <ul class="search-results">
+    @for (product of results(); track product.id) {
+      <li>{{ product.name }} — {{ product.price | currency:'EUR' }}</li>
+    }
+  </ul>
+} @else if (searchForm.controls.query.value) {
+  <p class="no-results">Nessun prodotto trovato.</p>
+}
+
 <!--
   Debug visivo dello stato corrente del form.
   `searchForm.value` e un oggetto serializzabile in JSON.
